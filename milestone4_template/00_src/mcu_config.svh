@@ -1,6 +1,6 @@
 `ifndef MCU_CONFIG_SVH
 `define MCU_CONFIG_SVH
-// Select 1: stall only, 2: forwarding, 3: static taken (BTB), 4: bimodal, 5: G-share, 6: tournament (extra).
+// Select 1: stall only, 2: forwarding, 3: static taken (BTB), 4: bimodal, 5: G-share, 6: tournament (extra), 7: tournament + D-cache + SDRAM (board).
 // Override at compile time with +define+MILESTONE4_CONFIG=3.
 `ifndef MILESTONE4_CONFIG
 `define MILESTONE4_CONFIG 5

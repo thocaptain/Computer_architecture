@@ -2,6 +2,7 @@
 // Not a vendor model and not an analog/board timing validation.
 `timescale 1ns/1ps
 module sdram_model #(
+    parameter bit ALLOW_UNINITIALIZED = 1'b0,
     parameter integer MIN_POWERUP = 10000,
     parameter integer MAX_REFRESH_GAP = 390
 )(
@@ -84,8 +85,15 @@ module sdram_model #(
                         index = {7'b0,ba,row[ba],addr[9:0]};
                         if (we_n) begin
                             if (pending_delay != 0) $fatal(1,"Overlapping model read");
-                            if (!storage.exists(index)) $fatal(1,"Read of uninitialized SDRAM halfword %h",index);
-                            pending_data = storage[index]; pending_delay = 2;
+                            // Write-allocate refills may fetch untouched neighboring
+                            // words. Model these deterministically; real SDRAM is
+                            // undefined until software writes the relevant bytes.
+                            if (!storage.exists(index)) begin
+                                if (!ALLOW_UNINITIALIZED)
+                                    $fatal(1,"Read of uninitialized SDRAM halfword %h",index);
+                                pending_data = 16'b0;
+                            end else pending_data = storage[index];
+                            pending_delay = 2;
                             read_commands = read_commands + 1;
                         end else begin
                             if (!storage.exists(index)) storage[index] = 0;

@@ -103,3 +103,9 @@ sdram-selftest-program:
 test-de10-sdram: filelist sdram-selftest-program
 	$(SDRAM_VERILATOR) --binary --timing $(SDRAM_BUILD_FLAGS) -Wno-fatal +define+M4_USE_SDRAM +define+MILESTONE4_CONFIG=$(CONFIG) --top-module tb_de10_sdram -f filelist.f ../04_fpga/milestone4_board_wrapper.sv ../04_fpga/example_de10_wrapper.sv ../01_bench/sdram_model.sv ../01_bench/sdram_path_checker.sv ../01_bench/tb_de10_sdram.sv --Mdir obj_dir_de10_sdram$(CONFIG) -j 2
 	./obj_dir_de10_sdram$(CONFIG)/Vtb_de10_sdram
+
+.PHONY: build-sdram-readme test-sdram-readme
+build-sdram-readme: filelist readme-programs
+	$(SDRAM_VERILATOR) --binary --timing $(SDRAM_BUILD_FLAGS) -Wno-fatal +define+M4_USE_SDRAM +define+M4_RUNTIME_IMAGE +define+MILESTONE4_CONFIG=$(CONFIG) --top-module tb_sdram_readme -f filelist.f ../01_bench/sdram_model.sv ../01_bench/sdram_path_checker.sv ../01_bench/tb_sdram_readme.sv --Mdir obj_dir_sdram_readme$(CONFIG) -j 2
+test-sdram-readme: build-sdram-readme
+	python3 ../01_bench/run_sdram_readme.py --config $(CONFIG)

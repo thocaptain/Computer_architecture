@@ -187,7 +187,8 @@ module milestone4_board_wrapper #(
     wire ext_request, ext_wren, ext_ack, ext_init_done;
     wire [31:0] ext_addr, ext_wdata, ext_rdata;
     wire [3:0] ext_bmsk;
-    mcu_sdram_ctrl #(
+    mcu_sdram_backend #(
+        .USE_CACHE (CONFIG == 7),
         .CLOCK_HZ (50000000 / (2**CLOCK_DIV_LOG2))
     ) external_sdram (
         .i_clk(mcu_clk), .i_rstn(mcu_rstn),

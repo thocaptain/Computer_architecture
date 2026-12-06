@@ -65,8 +65,10 @@ module rv32i_pipeline
             rv32i_tournament #(
                 .RESET_PC (RESET_PC)
             ) core (.i_mem_wait(1'b0), .*);
+        end else if (CONFIG == 7) begin : g_cached_cpu
+            rv32i_cached #(.SUPPORT_WAIT(1'b0),.RESET_PC(RESET_PC)) core (.i_mem_wait(1'b0), .*);
         end else begin : g_unimplemented
-            initial $fatal(1, "CONFIG must be 1 through 6");
+            initial $fatal(1, "CONFIG must be 1 through 7");
             assign o_imem_addr  = RESET_PC;
             assign o_imem_rden  = 1'b0;
             assign o_dmem_addr  = '0;

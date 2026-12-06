@@ -81,6 +81,11 @@ module milestone4 #(
     wire [7:0][31:0] device_rdata;
     wire [7:0][6:0]  hex_pins;
 
+`ifndef M4_USE_SDRAM
+    generate if (CONFIG == 7) begin : g_cache_requires_sdram
+        initial $fatal(1,"CONFIG=7 requires M4_USE_SDRAM and the cached SDRAM board backend");
+    end endgenerate
+`endif
     wire cpu_wait;
     wire cpu_enable = !cpu_wait;
 `ifdef M4_USE_SDRAM
@@ -215,8 +220,26 @@ module milestone4 #(
                 .o_db_branch  (o_db_branch),
                 .o_db_mispred (o_db_mispred)
             );
+        end else if (CONFIG == 7) begin : g_cached
+            rv32i_cached #(.SUPPORT_WAIT(1'b1)) cpu (
+                .i_mem_wait   (cpu_wait),
+                .i_clk        (i_clk),
+                .i_rstn       (i_rstn),
+                .o_imem_addr  (imem_addr),
+                .o_imem_rden  (imem_rden),
+                .i_imem_rdata (instruction),
+                .o_dmem_addr  (bus_addr),
+                .o_dmem_wdata (bus_wdata),
+                .o_dmem_bmsk  (bus_bmsk),
+                .o_dmem_rden  (bus_rden),
+                .o_dmem_wren  (bus_wren),
+                .i_dmem_rdata (bus_rdata),
+                .o_db_valid   (o_db_valid),
+                .o_db_branch  (o_db_branch),
+                .o_db_mispred (o_db_mispred)
+            );
         end else begin : g_invalid_config
-            initial $fatal(1, "MILESTONE4_CONFIG must be 1, 2, 3, 4, 5 or 6");
+            initial $fatal(1, "MILESTONE4_CONFIG must be 1 through 7");
         end
     endgenerate
 

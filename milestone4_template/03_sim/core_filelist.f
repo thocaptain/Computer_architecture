@@ -15,6 +15,8 @@
 ../00_src/input_device.sv
 ../00_src/led_device.sv
 ../00_src/lsu_dat_handler.sv
+../00_src/m4_dcache.sv
+../00_src/mcu_sdram_backend.sv
 ../00_src/mcu_sdram_ctrl.sv
 ../00_src/mcu_sram_ctrl.sv
 ../00_src/mmio_register.sv
@@ -22,6 +24,7 @@
 ../00_src/regfile.sv
 ../00_src/rv32i_always_jump.sv
 ../00_src/rv32i_bimodal.sv
+../00_src/rv32i_cached.sv
 ../00_src/rv32i_gshare.sv
 ../00_src/rv32i_pipeline.sv
 ../00_src/rv32i_pipeline_forwarding.sv
