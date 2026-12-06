@@ -1,0 +1,11 @@
+config,test,cycles,instructions,ipc,branches,mispredictions,accuracy
+1,ISA_TEST,,,,,,
+1,MCU_TEST,,,,,,
+2,ISA_TEST,,,,,,
+2,MCU_TEST,,,,,,
+3,ISA_TEST,,,,,,
+3,MCU_TEST,,,,,,
+4,ISA_TEST,,,,,,
+4,MCU_TEST,,,,,,
+5,ISA_TEST,,,,,,
+5,MCU_TEST,,,,,,

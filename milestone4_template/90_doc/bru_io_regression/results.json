@@ -1,0 +1,59 @@
+[
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-bru"
+    ],
+    "exit_code": 0,
+    "seconds": 2.96
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=1"
+    ],
+    "exit_code": 0,
+    "seconds": 0.36
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=2"
+    ],
+    "exit_code": 0,
+    "seconds": 0.38
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.4
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-all"
+    ],
+    "exit_code": 0,
+    "seconds": 15.78
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-readme-all"
+    ],
+    "exit_code": 0,
+    "seconds": 31.86
+  }
+]

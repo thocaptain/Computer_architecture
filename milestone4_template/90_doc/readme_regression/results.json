@@ -1,0 +1,266 @@
+[
+  {
+    "name": "mode0_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 10.55,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=0",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode0_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 11.75,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=0",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "mode1_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 11.9,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=1",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode1_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 12.81,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=1",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "mode2_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 11.85,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=2",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode2_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 12.91,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=2",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "mode3_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 13.82,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=3",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode3_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 20.04,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=3",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "mode4_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 15.22,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=4",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode4_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 15.97,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=4",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "mode5_all_suit",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 17.94,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=5",
+      "TEST=all_suit"
+    ]
+  },
+  {
+    "name": "mode5_riscv_card",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 18.53,
+    "command": [
+      "make",
+      "-s",
+      "test",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator",
+      "CORE_MODE=5",
+      "TEST=riscv_card"
+    ]
+  },
+  {
+    "name": "test-static-branch",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 33.37,
+    "command": [
+      "make",
+      "-s",
+      "test-static-branch",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "test-control-redirect",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 0.27,
+    "command": [
+      "make",
+      "-s",
+      "test-control-redirect",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "test-cache-dirty",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 0.17,
+    "command": [
+      "make",
+      "-s",
+      "test-cache-dirty",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "test-cache-benchmark",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 48.48,
+    "command": [
+      "make",
+      "-s",
+      "test-cache-benchmark",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "test-lsu-axi-adapter",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 0.17,
+    "command": [
+      "make",
+      "-s",
+      "test-lsu-axi-adapter",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "test-lsu-ddr3",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 0.42,
+    "command": [
+      "make",
+      "-s",
+      "test-lsu-ddr3",
+      "VERILATOR=/home/lqhau/tools/oss-cad-suite/bin/verilator"
+    ]
+  },
+  {
+    "name": "10_sim_sim",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 10.62,
+    "command": [
+      "make",
+      "-s",
+      "sim"
+    ],
+    "note": "Rebuilt with explicit Verilator compatibility-warning flags; initial logs retained"
+  },
+  {
+    "name": "10_sim_run",
+    "exit_code": 0,
+    "status": "PASS",
+    "seconds": 0.49,
+    "command": [
+      "make",
+      "-s",
+      "run"
+    ],
+    "note": "Rebuilt with explicit Verilator compatibility-warning flags; initial logs retained"
+  }
+]

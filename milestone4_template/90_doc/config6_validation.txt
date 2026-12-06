@@ -1,0 +1,88 @@
+CONFIGURATION 6 - TOURNAMENT VALIDATION (2026-12-06)
+
+Extra mode beyond the five configurations required by Milestone 4.
+Ported policy: root 00_src/tournament.sv (bimodal + G-share + 3-bit chooser).
+Exact original tournament.sv and rv32i.sv copies: reference/tournament_original/.
+Original root sources were not modified.
+
+New active modules:
+  00_src/rv32i_tournament.sv
+  00_src/tournament_branch_predictor.sv
+CONFIG=6 is available in milestone4.sv and rv32i_pipeline.sv. Select it with
++define+MILESTONE4_CONFIG=6 or make CONFIG=6. BRU ports remain Table 7-compatible.
+
+Component sizes/defaults:
+  Shared full-tag BTB: 64 entries, 24-bit tag, valid and 32-bit target.
+  Bimodal/local BHT: 128 two-bit counters indexed by PC[8:2].
+  G-share/global PHT: 128 two-bit counters indexed by PC[8:2] XOR 7-bit GHR.
+  Chooser: 64 three-bit counters indexed by PC[7:2].
+  Direction tables initialize to 01; GHR=0; chooser=111 (prefer global).
+  Chooser 000..011 selects bimodal; 100..111 selects G-share.
+Capacity matches the existing M4 component modes, rather than the larger root
+core override (256 BTB/local entries and 128 global entries).
+
+At IF both predictions run in parallel using the shared BTB. Both counts and
+indices, both direction predictions, BTB hit and the chosen next PC are saved
+with the instruction. Stalls hold these fields and flushes clear them.
+At EX the BRU uses global count/index for saturation training and the actual
+chosen next PC for misprediction/recovery. The local table separately saturates
+its saved local count using the same real outcome. Both components train on
+valid conditional branches and jal, irrespective of which was selected.
+GHR shifts only resolved valid conditional outcomes; jal/jalr do not enter it.
+
+Chooser update: on a resolved conditional branch with an IF BTB hit, increase
+if only global was correct, decrease if only local was correct, saturating at
+0/7. Both right or both wrong holds the chooser. Jumps/cold/invalid slots hold.
+The score uses both direction predictions saved at IF, not predictions newly
+read in EX. Chooser update index derives from the original instruction PC.
+Global/local table writes use the saved IF indices; the global XOR hash is
+not recomputed with the newer EX history as in the original root module.
+o_chooser_count exposes the current IF selector for inspection/unit checks.
+
+Commands from 03_sim:
+  make filelist
+  make lint CONFIG=6
+  make test-tournament
+  make test CONFIG=6
+  make test-readme CONFIG=6
+  make test-all
+  make test-readme-all
+Full runner: python3 ../01_bench/run_config6_regression.py
+
+RESULTS: PASS
+  BRU: 110 checks; bimodal: 16 checks; G-share: 1674 model checks;
+  tournament: 5608 reference-model checks; lint on CONFIG1-6.
+  Local 748-instruction / 352-event sequential-golden test passes in all modes.
+  All base pipeline scenarios and predictor-specific loop checks pass.
+  Every mode passes all_suit and 84/84 executable ISA cases.
+  Each lists 87 unsupported card entries separately, never counted as PASS.
+
+Tournament checks cover both component counts/indices, both predictions and
+chosen direction, all chooser states/saturation/thresholds, both-right and
+both-wrong hold, reset/global preference, BTB targets/tags/collisions, PC chooser
+aliases/independence, disabled/cold/jump gating, saved prediction scoring, both
+component training even when unselected, delayed updates while GHR changes,
+and 300 seeded mixed-history update records.
+
+all_suit (same program/result, LEDR=0x3fff, LEDG=0x0d):
+  CONFIG    Cycles    Branches/jumps    Mispredictions    Accuracy
+       1     57343              7637              6182      19.05%
+       2     37863              7637              6182      19.05%
+       3     32453              7637              3477      54.47%
+       4     31973              7637              3237      57.61%
+       5     31249              7637              2875      62.35%
+       6     31155              7637              2828      62.97%
+
+On all_suit, tournament vs G-share saves 47 mispredictions and 94 cycles.
+This is a measured program-specific result, not a universal performance promise.
+Harness cycles include reset and stop at status write; no FPGA clock comparison
+is implied. The short local program is unchanged at 805 cycles / 15 misses.
+
+CONFIG1-5 complete result CSVs and local summaries remain byte-identical to
+90_doc/config6_before/ snapshots. The original root source copies also match.
+Per-case results: 90_doc/readme_m4_config6.csv.
+Logs/command exit status: 90_doc/config6_regression/.
+
+These are local/adapted README suites, not the official TA M4 graded testbench.
+No FPGA synthesis, timing, resource or board run was performed.
+Existing inherited carry/shift-array UNOPTFLAT diagnostics remain.

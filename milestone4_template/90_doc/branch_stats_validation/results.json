@@ -1,0 +1,22 @@
+[
+  {
+    "case": "normal",
+    "status": "PASS",
+    "instructions": 5,
+    "branches": 3,
+    "mispredictions": 1,
+    "accuracy": "66.67"
+  },
+  {
+    "case": "zero",
+    "status": "PASS",
+    "instructions": 5,
+    "branches": 0,
+    "mispredictions": 0,
+    "accuracy": "0.00"
+  },
+  {
+    "case": "real_milestone4_wiring_lint",
+    "status": "PASS"
+  }
+]

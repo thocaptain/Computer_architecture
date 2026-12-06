@@ -1,0 +1,77 @@
+
+/home/lqhau/RISC-V-RV32i-master/milestone4_template/apps/sdram_selftest/sdram_selftest.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+80000000 <_start>:
+80000000:	84000437          	lui	s0,0x84000
+80000004:	840044b7          	lui	s1,0x84004
+80000008:	40000937          	lui	s2,0x40000
+8000000c:	00100293          	addi	t0,zero,1
+80000010:	00592223          	sw	t0,4(s2) # 40000004 <_start-0x3ffffffc>
+
+80000014 <restart>:
+80000014:	55aa39b7          	lui	s3,0x55aa3
+80000018:	3cc98993          	addi	s3,s3,972 # 55aa33cc <_start-0x2a55cc34>
+
+8000001c <pattern_pass>:
+8000001c:	00040293          	addi	t0,s0,0 # 84000000 <__global_pointer$+0x3ffe720>
+
+80000020 <fill>:
+80000020:	0132c333          	xor	t1,t0,s3
+80000024:	0062a023          	sw	t1,0(t0)
+80000028:	00428293          	addi	t0,t0,4
+8000002c:	fe92eae3          	bltu	t0,s1,80000020 <fill>
+80000030:	00040293          	addi	t0,s0,0
+
+80000034 <verify>:
+80000034:	0002a303          	lw	t1,0(t0)
+80000038:	0132c3b3          	xor	t2,t0,s3
+8000003c:	08731c63          	bne	t1,t2,800000d4 <fail>
+80000040:	00428293          	addi	t0,t0,4
+80000044:	fe92e8e3          	bltu	t0,s1,80000034 <verify>
+80000048:	55aa32b7          	lui	t0,0x55aa3
+8000004c:	3cc28293          	addi	t0,t0,972 # 55aa33cc <_start-0x2a55cc34>
+80000050:	00599663          	bne	s3,t0,8000005c <byte_test>
+80000054:	fff9c993          	xori	s3,s3,-1
+80000058:	fc5ff06f          	jal	zero,8000001c <pattern_pass>
+
+8000005c <byte_test>:
+8000005c:	123452b7          	lui	t0,0x12345
+80000060:	67828293          	addi	t0,t0,1656 # 12345678 <_start-0x6dcba988>
+80000064:	00542023          	sw	t0,0(s0)
+80000068:	08000313          	addi	t1,zero,128
+8000006c:	006400a3          	sb	t1,1(s0)
+80000070:	123483b7          	lui	t2,0x12348
+80000074:	07838393          	addi	t2,t2,120 # 12348078 <_start-0x6dcb7f88>
+80000078:	00042e03          	lw	t3,0(s0)
+8000007c:	05c39c63          	bne	t2,t3,800000d4 <fail>
+80000080:	00140383          	lb	t2,1(s0)
+80000084:	f8000e13          	addi	t3,zero,-128
+80000088:	05c39663          	bne	t2,t3,800000d4 <fail>
+8000008c:	00144383          	lbu	t2,1(s0)
+80000090:	04639263          	bne	t2,t1,800000d4 <fail>
+80000094:	00008337          	lui	t1,0x8
+80000098:	00130313          	addi	t1,t1,1 # 8001 <_start-0x7fff7fff>
+8000009c:	00641123          	sh	t1,2(s0)
+800000a0:	00042383          	lw	t2,0(s0)
+800000a4:	80018e37          	lui	t3,0x80018
+800000a8:	078e0e13          	addi	t3,t3,120 # 80018078 <__global_pointer$+0x16798>
+800000ac:	03c39463          	bne	t2,t3,800000d4 <fail>
+800000b0:	00241383          	lh	t2,2(s0)
+800000b4:	ffff8e37          	lui	t3,0xffff8
+800000b8:	001e0e13          	addi	t3,t3,1 # ffff8001 <__global_pointer$+0x7fff6721>
+800000bc:	01c39c63          	bne	t2,t3,800000d4 <fail>
+800000c0:	00245383          	lhu	t2,2(s0)
+800000c4:	00639863          	bne	t2,t1,800000d4 <fail>
+800000c8:	05500293          	addi	t0,zero,85
+800000cc:	00592223          	sw	t0,4(s2)
+800000d0:	f45ff06f          	jal	zero,80000014 <restart>
+
+800000d4 <fail>:
+800000d4:	0aa00293          	addi	t0,zero,170
+800000d8:	00592223          	sw	t0,4(s2)
+
+800000dc <hang>:
+800000dc:	0000006f          	jal	zero,800000dc <hang>

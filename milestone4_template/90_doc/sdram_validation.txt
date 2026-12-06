@@ -1,0 +1,21 @@
+SDRAM simulation validation, 2026-12-06
+Build fix: SDRAM_CXX=g++-10; -std=c++20 (system g++ 9 lacks -fcoroutines).
+PASS make test-sdram
+  Four banks, row/column boundaries, 16 byte masks, refresh and reset.
+PASS make test-sdram-mcu CONFIG=6
+  748 retired, 352 matched output events, 48 read commands, 36 write commands,
+  12 refresh commands, 29 us simulated.
+PASS make test-de10-sdram CONFIG=6
+  Full DE10 wrapper at 50 MHz; 200 us startup; address-dependent complementary
+  patterns across mapped 16 KiB, partial stores and signed/unsigned loads.
+  Completed at ~6 ms simulated.
+Configurations 1..6: lint passed for internal MCU, core and SDRAM DE10 wrapper.
+Physical board operation has not been verified.
+
+Falling-edge capture update:
+- DQ sampled into reset-free dq_sample at negedge i_clk.
+- READ_CAPTURE copies the sample into o_rdata at the next posedge.
+- Added FAST_INPUT_REGISTER assignment for DRAM_DQ in DE10 QSF.
+- PASS test-sdram (152 us), test-sdram-mcu CONFIG=6 (748 retired, 352 events),
+  and test-de10-sdram CONFIG=6 (16 KiB address patterns and partial/signed accesses).
+- Post-update Quartus fitting and setup/hold have not been run. Recompile required.

@@ -1,0 +1,50 @@
+SHARED BRU REFACTOR - VALIDATION (2026-12-06)
+
+Shared module: 00_src/bru.sv, instantiated in all three current M4 CPUs.
+The module resolves conditional branches, jal/jalr, link PC+4, actual next PC,
+redirect/misprediction and valid BTB update PC/target in EX. It is combinational.
+The external CPU/top ports, pipeline stages and configuration selection are unchanged.
+
+CONFIG=1 supplies unforwarded register values; CONFIG=2/3 supply forwarded ones.
+No-predictor reporting preserves the existing every-taken-branch/jump convention.
+Predictor mode compares complete next PCs. The indirect jalr target has bit zero
+cleared and is excluded from BTB updates. Validity gates control-flow effects.
+Hazard controllers retain responsibility for stall priority and synchronous flush.
+
+Commands (from 03_sim):
+  make filelist
+  make test-bru
+  make lint CONFIG=1
+  make lint CONFIG=2
+  make lint CONFIG=3
+  make test-all
+  make test-readme-all
+Reproducible runner: python3 ../01_bench/run_bru_regression.py
+
+RESULTS: PASS
+BRU unit tests: 26 checks in no-predictor mode + 26 checks in predictor mode.
+Checks include six branch conditions and signed/unsigned boundaries, correct
+prediction, wrong direction, wrong target, jal link, jalr alignment, invalid
+bubbles, ordinary instructions and the taken-to-PC+4 reporting convention.
+Core integration: all 13 scenarios pass in every configuration.
+Local directed/random program: 748 instructions and 352 events pass in each;
+cycles remain CONFIG1=1811, CONFIG2=805, CONFIG3=797.
+
+ISA/PROGRAM REGRESSION:
+  CONFIG=1: ISA 84/84 PASS; all_suit PASS (57343 cycles); CSV identical before/after.
+  CONFIG=2: ISA 84/84 PASS; all_suit PASS (37863 cycles); CSV identical before/after.
+  CONFIG=3: ISA 84/84 PASS; all_suit PASS (32453 cycles); CSV identical before/after.
+87 unsupported reference-card entries per configuration are documented separately
+and never counted as PASS. The all_suit program contains 14 checks covering eight
+classic algorithm groups. No official TA ISA_TEST/MCU_TEST is claimed.
+
+EXACT BEFORE/AFTER COMPARISON:
+All three complete README CSV files are byte-for-byte identical to bru_before/.
+This includes every case's result, cycles, retired instruction/branch/misprediction
+counts and LED outputs. The three local summary files also match exactly.
+Snapshots: 90_doc/bru_before/.
+Logs/command exits: 90_doc/bru_regression/.
+
+Known existing Verilator carry/shift-array UNOPTFLAT diagnostics remain.
+No FPGA synthesis/timing or board run was performed for this refactor.
+Legacy root CPU/cache/DDR RTL was not changed, so this rerun targets the M4 RTL.

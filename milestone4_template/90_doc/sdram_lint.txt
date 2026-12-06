@@ -1,0 +1,89 @@
+milestone4 CONFIG=1 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.467 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.201 s (elab=0.041, cvt=0.094, bld=0.000); cpu 0.186 s on 1 threads; allocated 29.605 MB
+
+rv32i_pipeline CONFIG=1 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.260 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.198 s (elab=0.056, cvt=0.067, bld=0.000); cpu 0.198 s on 1 threads; allocated 28.879 MB
+
+example_de10_wrapper CONFIG=1 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 0.601 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.211 s (elab=0.044, cvt=0.110, bld=0.000); cpu 0.204 s on 1 threads; allocated 30.254 MB
+
+milestone4 CONFIG=2 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.483 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.214 s (elab=0.066, cvt=0.094, bld=0.000); cpu 0.214 s on 1 threads; allocated 29.605 MB
+
+rv32i_pipeline CONFIG=2 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.369 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.129 s (elab=0.029, cvt=0.059, bld=0.000); cpu 0.129 s on 1 threads; allocated 29.250 MB
+
+example_de10_wrapper CONFIG=2 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 0.619 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.238 s (elab=0.064, cvt=0.123, bld=0.000); cpu 0.238 s on 1 threads; allocated 30.285 MB
+
+milestone4 CONFIG=3 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.494 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.197 s (elab=0.044, cvt=0.107, bld=0.000); cpu 0.197 s on 1 threads; allocated 29.559 MB
+
+rv32i_pipeline CONFIG=3 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.462 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.137 s (elab=0.030, cvt=0.061, bld=0.000); cpu 0.137 s on 1 threads; allocated 29.289 MB
+
+example_de10_wrapper CONFIG=3 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 0.634 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.211 s (elab=0.044, cvt=0.121, bld=0.000); cpu 0.211 s on 1 threads; allocated 30.359 MB
+
+milestone4 CONFIG=4 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.696 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.236 s (elab=0.052, cvt=0.140, bld=0.000); cpu 0.236 s on 1 threads; allocated 30.414 MB
+
+rv32i_pipeline CONFIG=4 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.682 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.213 s (elab=0.054, cvt=0.099, bld=0.000); cpu 0.212 s on 1 threads; allocated 29.312 MB
+
+example_de10_wrapper CONFIG=4 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 0.905 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.269 s (elab=0.052, cvt=0.165, bld=0.000); cpu 0.269 s on 1 threads; allocated 31.551 MB
+
+milestone4 CONFIG=5 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.694 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.312 s (elab=0.078, cvt=0.169, bld=0.000); cpu 0.312 s on 1 threads; allocated 30.434 MB
+
+rv32i_pipeline CONFIG=5 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 0.680 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.185 s (elab=0.042, cvt=0.096, bld=0.000); cpu 0.185 s on 1 threads; allocated 29.309 MB
+
+example_de10_wrapper CONFIG=5 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 0.903 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.283 s (elab=0.068, cvt=0.162, bld=0.000); cpu 0.283 s on 1 threads; allocated 31.582 MB
+
+milestone4 CONFIG=6 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 1.078 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.302 s (elab=0.063, cvt=0.187, bld=0.000); cpu 0.302 s on 1 threads; allocated 32.617 MB
+
+rv32i_pipeline CONFIG=6 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.079 MB sources in 36 modules, into 1.101 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.259 s (elab=0.047, cvt=0.161, bld=0.000); cpu 0.259 s on 1 threads; allocated 31.227 MB
+
+example_de10_wrapper CONFIG=6 exit=0
+- V e r i l a t i o n   R e p o r t: Verilator 5.053 devel rev v5.052-73-g298922d88 (mod)
+- Verilator: Built from 3.504 MB sources in 38 modules, into 1.401 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.360 s (elab=0.081, cvt=0.217, bld=0.000); cpu 0.359 s on 1 threads; allocated 34.145 MB

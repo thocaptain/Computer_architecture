@@ -1,0 +1,14 @@
+PASS local branch statistics                                                  305 ns
+
+============================================================
+SIMULATION SUMMARY
+============================================================
+Console lines with PASS = 1, with FAIL = 0
+Total cycles         = 32
+Total instructions   = 5
+IPC                  = 0.1562
+Total branches/jumps = 0
+Mispredictions       = 0
+Prediction accuracy  = 0.00 %
+RESULT = PASS
+============================================================

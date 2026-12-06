@@ -1,0 +1,27 @@
+CONFIGURATION 1 - LOCAL VALIDATION
+
+Commands (WSL, from 03_sim):
+  make filelist
+  make lint CONFIG=1
+  make test
+
+Result: PASS
+Golden model and RTL agree on:
+  Retired instructions: 748
+  Retired branches/jumps: 22
+  Mispredictions (static not taken): 15
+  Ordered test events: 352
+  Final red LED value: 85
+  RTL cycles from reset release through final retirement: 1811
+
+Coverage: RAW with zero/one/two intervening instructions, x0, ALU dependencies,
+load-use, load-to-store, address/store-data dependencies, WB hazards, byte/half/
+word loads with signed/unsigned extension, partial stores, back-to-back loads,
+DMEM/MMIO response switching, switches, unmapped read, all six conditional
+branch operations with taken/not-taken outcomes, backward loop, jal and jalr
+links, jalr bit-0 clearing, auipc, wrong-path stores, redirect overlapping a RAW
+stall, 300 deterministic randomized instruction groups, all final registers
+exported and checked, retirement/branch/misprediction counts and reset outputs.
+
+Reference: independent sequential interpreter in 01_bench/build_config1.py.
+Not the TA graded tests; no FPGA validation performed.

@@ -1,0 +1,82 @@
+MILESTONE 4 CONFIGURATIONS 1-3 - VALIDATION (2026-12-06)
+
+Selection: MILESTONE4_CONFIG define (default 1) in 00_src/mcu_config.svh.
+milestone4.sv directly instantiates the selected CPU. CONFIG parameter
+defaults to the define; make passes +define+MILESTONE4_CONFIG=N.
+
+Implemented:
+  1 rv32i_pipeline_stall: RAW stalls, no forwarding, PC+4.
+  2 rv32i_pipeline_forwarding: forwarding, load-use stall, PC+4.
+  3 rv32i_always_jump: forwarding + static taken on a BTB hit.
+Configurations 4 (bimodal) and 5 (G-share) remain pending.
+
+Static predictor: 64 direct-mapped entries, each valid + 24-bit full PC
+tag + 32-bit target. Miss -> PC+4. Conditional branches and jal update
+in EX; jalr is not recorded. Actual/predicted next PC comparison in EX
+recovers wrong direction and target. Debug metadata retires in WB.
+
+Commands from milestone4_template/03_sim:
+  make filelist
+  make lint CONFIG=3
+  make test-all
+  make test-readme-all
+
+LOCAL DIRECTED/RANDOM PROGRAM (same 748 instructions, 352 events):
+  Config    Cycles    Branches/jumps    Mispredictions
+       1      1811                22                15
+       2       805                22                15
+       3       797                22                11
+
+13 isolated core scenarios per configuration: PASS.
+Includes forwarding priority, WB-to-ID, exact load-use stall, x0 and
+immediate operand filtering, stores, branch dependency, redirect priority,
+and a backward branch with cold/warm BTB prediction and a loop exit.
+For CONFIG=3 the loop checks exactly two misses: cold taken + warm exit.
+
+README PROGRAMS ON THE NEW M4 TOP:
+  Config    all_suit cycles    ISA PASS    ISA FAIL    UNSUPPORTED
+       1               57343          84           0             87
+       2               37863          84           0             87
+       3               32453          84           0             87
+
+all_suit covers 14 checks of eight classic algorithm groups.
+Result in each configuration: LEDR=0x3fff, LEDG=0x0d.
+The ISA suite covers 37 implemented RV32I integer instructions, compatible
+pseudo forms and boundaries; unsupported entries are not counted as PASS.
+Original test algorithms/checks are preserved. Only platform addresses,
+link base and LED status offset/width are adapted to the M4 memory map.
+The 8-bit LEDG pass/fail statuses are 0x0d / 0xad (legacy 0x600d / 0x0bad).
+The case named cache_eviction_preserves_stores only checks data integrity
+on M4; M4 has no cache. Cache behavior is checked separately on old RTL.
+
+all_suit retired branches/mispredictions before status write:
+  Config1: 7637 / 6182. Config2: 7637 / 6182. Config3: 7637 / 3477.
+README cycle counts include harness reset/setup and stop at status write;
+these are distinct from the local-program final-retirement measurements.
+
+Detailed CSV: readme_m4_config1.csv, readme_m4_config2.csv, readme_m4_config3.csv.
+No official TA M4 ISA_TEST/MCU_TEST or FPGA timing/board test is claimed.
+Simulation-only +M4_PROG support is guarded by M4_RUNTIME_IMAGE.
+Source originals are retained in reference/always_jump_original/.
+
+ORIGINAL README COMMANDS (LEGACY WORKSPACE, NOT M4 RTL):
+All 20 command invocations completed successfully after the 10_sim build fix.
+- CORE_MODE=0..5: all_suit PASS and 84 ISA PASS / 0 FAIL / 87 UNSUPPORTED each.
+- test-static-branch: both static policies PASS.
+- test-control-redirect: PASS.
+- test-cache-dirty: PASS.
+- test-cache-benchmark: 8/8 workload/cache combinations PASS.
+- test-lsu-axi-adapter and test-lsu-ddr3 protocol regressions: PASS.
+- 10_sim: rebuilt and ran the configured TOP testbench to completion.
+  Its timeout helper prints PASSED; treat this as a build/run smoke check,
+  not a self-checking ISA or functional-coverage proof.
+
+10_sim initially failed because existing EOFNEWLINE/PINCONNECTEMPTY/TIMESCALEMOD
+warnings were fatal with the selected Verilator. 10_sim/makefile now has explicit
+compatibility flags for those warning classes. The stale initial run was not
+used as validation; both sim and run were repeated after the successful build.
+Initial logs and final logs are retained in readme_regression/; results.json
+records final command status. No shared CPU RTL was changed for this fix.
+
+FPGA programming, Vivado pin-level DDR3 tests and external-memory board timing
+were not run; those are separate from these M4/README software regressions.

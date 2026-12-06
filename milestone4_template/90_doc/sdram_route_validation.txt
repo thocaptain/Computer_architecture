@@ -1,0 +1,16 @@
+SDRAM routing validation - config 6 - 2026-12-06
+PASS make test-sdram
+PASS make test-sdram-mcu CONFIG=6
+  748 retired instructions, 352 output events matched independent golden model.
+  CPU DMEM loads=24 stores=18; physical SDRAM READ=48 WRITE=36.
+PASS make test-de10-sdram CONFIG=6
+  Complete board wrapper, 50 MHz, mapped 16 KiB pattern/partial/signed test.
+  CPU DMEM loads=8198 stores=8195; physical SDRAM READ=16396 WRITE=16390.
+All end-to-end routing assertions passed: mandatory SDRAM request, stable payload,
+no early CPU acceptance, exactly two physical commands per 32-bit transaction,
+matching bank/row/column, WRITE DQ and DQM. MMIO excluded from SDRAM.
+Project QSF enables M4_USE_SDRAM=1 and includes mcu_sdram_ctrl.sv.
+Existing Quartus synthesis report contains external_sdram, no dmem:dmem instance.
+This verifies digital simulation routing, not physical board timing/operation.
+Logs: milestone4_template/90_doc/sdram_route_controller.log,
+sdram_route_mcu6.log, sdram_route_de10_6.log.

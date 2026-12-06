@@ -1,0 +1,54 @@
+BRU DOCUMENT INTERFACE UPDATE (2026-12-06)
+
+Module: 00_src/bru.sv. Interface matches Milestone4.pdf Table 7 exactly:
+9 input ports, 7 output ports, with INDEX_WIDTH setting the N-bit width.
+Operation encoding matches Table 8: NONE=0, BEQ=1, BNE=2, BLT=3, BGE=4,
+BLTU=5, BGEU=6, JAL=7, JALR=8.
+
+Added i_prd_hit/pc/count/index and o_upd_pc/index/btb/bht/valid.
+Removed non-reference i_valid/is_branch/is_jump/is_jalr/funct3 and auxiliary
+branch/taken/pc4/target outputs. Invalid pipeline slots use BRU_NONE.
+No PREDICTOR_ENABLE parameter is required; all modes supply fetch metadata.
+
+control.sv produces o_bru_op; ID/EX carries it via BRUOp_e. All three active
+CPU variants are connected to the new interface. The separate PC+4 datapath
+adder remains in the CPU for jal/jalr register write-back.
+
+CONFIG1/2: hit=0, predicted PC=PC+4, placeholder count/index=01/0.
+CONFIG3: actual hit, predicted next PC and BTB index propagate from IF to EX.
+Its placeholder count=01 is unused by static prediction; no BHT is claimed.
+2-bit saturating counter transitions and index echo are implemented in BRU
+for subsequent bimodal/G-share integration. CONFIG4/5 remain pending.
+
+Mispredict compares actual/predicted next PCs. A taken branch to PC+4 is
+therefore predicted correctly by sequential fetch and requires no redirect.
+This documented edge case replaces the former every-taken reporting special
+case; the existing ISA/program results below are unaffected.
+
+Verification:
+- Exact input/output port names, order and count checked against Table 7.
+- 110 BRU checks PASS: all six conditions, signed/unsigned boundaries, every
+  saturating-counter transition, correct/wrong prediction targets, jal/jalr,
+  invalid op/bubble suppression, index echo, PC+4 wrap and target=PC+4.
+- Lint PASS in configurations 1, 2 and 3 (existing UNOPTFLAT warnings remain).
+- All 13 core scenarios and the 748-instruction local program PASS per config.
+CONFIG=1: 84 ISA PASS, all_suit PASS (57343 cycles); full CSV unchanged=True; local summary unchanged=True.
+CONFIG=2: 84 ISA PASS, all_suit PASS (37863 cycles); full CSV unchanged=True; local summary unchanged=True.
+CONFIG=3: 84 ISA PASS, all_suit PASS (32453 cycles); full CSV unchanged=True; local summary unchanged=True.
+
+All three complete README result CSVs and local summaries are byte-identical
+to the snapshots captured before this update. 87 unsupported reference-card
+entries per configuration are listed separately, never counted as PASS.
+Tests are the repository's local/README suites, not official TA M4 graded tests.
+No FPGA synthesis/timing/board run was performed.
+
+Commands from 03_sim:
+  make filelist
+  make test-bru
+  make lint CONFIG=1
+  make lint CONFIG=2
+  make lint CONFIG=3
+  make test-all
+  make test-readme-all
+Runner: python3 ../01_bench/run_bru_regression.py
+Logs: 90_doc/bru_io_regression/; before snapshots: 90_doc/bru_io_before/.

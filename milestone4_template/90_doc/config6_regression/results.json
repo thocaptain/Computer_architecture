@@ -1,0 +1,92 @@
+[
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-bru",
+      "test-bimodal",
+      "test-gshare",
+      "test-tournament"
+    ],
+    "exit_code": 0,
+    "seconds": 2.89
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=1"
+    ],
+    "exit_code": 0,
+    "seconds": 0.3
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=2"
+    ],
+    "exit_code": 0,
+    "seconds": 0.4
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.29
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=4"
+    ],
+    "exit_code": 0,
+    "seconds": 0.36
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=5"
+    ],
+    "exit_code": 0,
+    "seconds": 0.36
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=6"
+    ],
+    "exit_code": 0,
+    "seconds": 0.48
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-all"
+    ],
+    "exit_code": 0,
+    "seconds": 26.36
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-readme-all"
+    ],
+    "exit_code": 0,
+    "seconds": 142.73
+  }
+]

@@ -1,0 +1,40 @@
+CONFIGURATION 2 - LOCAL VALIDATION
+
+Commands (WSL, from 03_sim):
+  make filelist
+  make lint CONFIG=2
+  make test-all
+
+Result: PASS for CONFIG=1 and CONFIG=2.
+The SAME architectural program/reference model produces:
+                            CONFIG=1       CONFIG=2
+  Retired instructions           748            748
+  Retired branches/jumps          22             22
+  Mispredictions                  15             15
+  Ordered event values           352            352
+  Final red LED value              85             85
+  Cycles                         1811            805
+
+Clock cycles measured from reset release through final retirement. No FPGA
+clock-frequency or wall-clock speed comparison is implied by these results.
+Both configurations predict not taken, so branch/misprediction totals match.
+
+12 focused core tests: PASS in both configurations.
+CONFIG=2 checks:
+  ALU-use and dependent store: zero stalls.
+  Load-use: one stall, then WB-to-EX forwarding.
+  Newer MEM writer beats older WB writer to the same register.
+  WB-to-ID bypass avoids reading a value after its producer leaves the pipeline.
+  Load overwriting an older result uses the loaded value, not its address.
+  Load-to-store address/data and load-to-branch: one stall each.
+  x0 and unused immediate fields do not trigger load-use stalls.
+  Two operands can forward simultaneously from different stages.
+  Redirect overrides a wrong-path RAW dependency; correct-target link is preserved.
+
+The shared MCU test also covers byte/half/word sign extension, partial stores,
+DMEM/MMIO response switching, all conditional branch kinds, loops, jal/jalr,
+return addresses and jalr bit-0 clearing, and 300 seeded randomized groups.
+
+Scope: local regression only; official TA ISA_TEST/MCU_TEST, Quartus synthesis,
+block-RAM inference, timing and FPGA demonstration remain unverified.
+The old Verilator's inherited carry/shift-array UNOPTFLAT diagnostics remain.

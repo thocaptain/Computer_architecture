@@ -1,0 +1,76 @@
+CONFIGURATION 5 - G-SHARE VALIDATION (2026-12-06)
+
+Implemented files:
+  00_src/rv32i_gshare.sv: forwarding pipeline with saved PHT index/count.
+  00_src/gshare_branch_predictor.sv: BTB plus PC-XOR-history pattern table.
+
+Default sizes: 64-entry full-tag BTB, 128 two-bit PHT counters and 7-bit GHR.
+PHT index = PC[8:2] XOR GHR. Counters reset to 01; GHR resets to zero.
+Taken prediction requires both a BTB hit and counter MSB=1.
+IF captures hit, predicted next PC, PHT count and hashed index. These travel
+with the instruction to EX; the BRU updates exactly the captured PHT entry.
+The PHT update index is not recomputed using the newer global history.
+
+GHR shifts actual outcomes only on resolved valid conditional branches.
+JAL/JALR do not enter global history. Wrong-path/bubble updates are gated off.
+This uses resolved history, not speculative history, so flush needs no rollback.
+
+Table 7 BRU ports remain unchanged. BRU emits a saturated new counter; the
+predictor also receives its saved old counter and the valid-conditional flag.
+The actual outcome is recovered exactly from that legal counter transition:
+  old 00 or 11: actual taken = new counter bit 0;
+  old 01 or 10: actual taken = new counter bit 1.
+This covers saturation and taken targets equal to PC+4, where neither redirect
+nor next-PC comparison alone identifies the actual conditional outcome.
+
+Integration: MILESTONE4_CONFIG=5 selects rv32i_gshare in milestone4.sv and the
+isolated-core selector. No additional pipeline stage or BRU port is introduced.
+
+Commands from 03_sim:
+  make filelist
+  make lint CONFIG=5
+  make test-gshare
+  make test CONFIG=5
+  make test-readme CONFIG=5
+  make test-all
+  make test-readme-all
+Full runner: python3 ../01_bench/run_config5_regression.py
+
+RESULTS: PASS
+110 shared BRU checks, 16 bimodal table checks, 1674 G-share reference-model
+checks and lint on all five configurations.
+All base pipeline/control scenarios pass, with predictor-specific miss totals.
+The short four-iteration taken loop has 3 G-share misses versus 2 with bimodal:
+G-share visits new history contexts and has not warmed each counter yet.
+The mostly-not-taken branch loop has 2 G-share misses versus 4 static-taken.
+
+G-share model checks cover every saturated old/new outcome transition, hash
+formation, GHR shift direction/truncation, reset, jump exclusion, disabled and
+wrong-path update gating, carried indices while history changes, target=PC+4,
+BTB tags/collisions, PHT aliasing and strong-counter suppression on BTB misses.
+
+all_suit (same program, LEDR=0x3fff, LEDG=0x0d):
+  CONFIG    Cycles    Branches/jumps    Mispredictions    Accuracy
+       1     57343              7637              6182      19.05%
+       2     37863              7637              6182      19.05%
+       3     32453              7637              3477      54.47%
+       4     31973              7637              3237      57.61%
+       5     31249              7637              2875      62.35%
+
+Every configuration passes all_suit and 84/84 executable ISA cases. Each lists
+87 unsupported reference-card entries separately; those are not counted as PASS.
+Config5 vs config4 on all_suit: 362 fewer mispredictions, 724 fewer cycles.
+These are harness cycles through status write, not an FPGA frequency benchmark.
+
+Local 748-instruction directed/random program: CONFIG5 matches all 352 expected
+events and architectural branch count (22). It takes 805 cycles / 15 misses,
+compared with CONFIG4 797 cycles / 11 misses. G-share is not universally better:
+short/cold histories can learn more slowly than a per-PC bimodal counter.
+
+Configurations 1-4 complete ISA/program CSVs and local summaries remain byte-
+identical to their before snapshots in 90_doc/config5_before/.
+Logs/status: 90_doc/config5_regression/. ISA details: readme_m4_config5.csv.
+
+All five simulation configurations are now selectable. The official TA graded
+M4 tests, FPGA block-RAM/resource/timing checks and board execution are separate
+and were not performed. Existing inherited UNOPTFLAT diagnostics remain.

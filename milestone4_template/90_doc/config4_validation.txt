@@ -1,0 +1,67 @@
+CONFIGURATION 4 - BIMODAL VALIDATION (2026-12-06)
+
+Implemented files:
+  00_src/rv32i_bimodal.sv: forwarding pipeline using the document BRU interface.
+  00_src/bimodal_branch_predictor.sv: BTB target lookup plus two-bit BHT.
+
+BTB: 64 entries, 24-bit full PC tag, valid and 32-bit target per entry.
+BHT: 128 untagged 2-bit counters, PC[8:2] index, reset to weakly not taken 01.
+BTB lookup/update is reused from static_branch_predictor.sv.
+Predict taken only on BTB hit AND counter MSB=1; otherwise fetch PC+4.
+
+IF hit, chosen PC, BHT counter and index are carried through ID to EX.
+BRU computes actual next PC, misprediction, update target and saturated next
+counter. Writes use the original fetch BHT index, not the current fetch PC.
+Conditional branches and jal update; jalr is not recorded. Stalls hold metadata
+and synchronous flush discards wrong-path instructions and metadata.
+BHT aliasing is intentional because counters have no tags; full BTB tags still
+prevent a false target hit. BTB/BHT sizes can differ by parameter.
+
+Configuration selection: +define+MILESTONE4_CONFIG=4 or make CONFIG=4.
+milestone4.sv and the isolated core selector both instantiate rv32i_bimodal.
+No new stage or memory latency is added. BRU ports remain Table 7-compatible.
+
+Commands from 03_sim:
+  make filelist
+  make lint CONFIG=4
+  make test-bimodal
+  make test CONFIG=4
+  make test-readme CONFIG=4
+  make test-all
+  make test-readme-all
+Reproducible full runner: python3 ../01_bench/run_config4_regression.py
+
+RESULTS: PASS
+110 BRU checks; 16 predictor table checks; lint configurations 1-4.
+13 base core scenarios pass per configuration. Configurations 3/4 also pass a
+mostly-not-taken branch loop: static has 4 mispredictions, bimodal has 2.
+All four local 748-instruction programs match the sequential golden model.
+Each configuration passes all_suit plus 84 executable ISA cases. The 87
+unsupported card entries are listed separately and are not counted as PASS.
+
+all_suit (same program and result in all configurations):
+  CONFIG     Cycles    Retired branches    Mispredictions    Accuracy
+       1      57343                7637              6182      19.05%
+       2      37863                7637              6182      19.05%
+       3      32453                7637              3477      54.47%
+       4      31973                7637              3237      57.61%
+
+All variants produce LEDR=0x3fff, LEDG=0x0d. README harness counts include reset
+and stop at the final status store. No clock frequency or FPGA speed is implied.
+Config4 vs config3: 240 fewer mispredictions and 480 fewer cycles, consistent
+with the current two-cycle misprediction penalty. Bimodal is workload-dependent;
+it is not guaranteed to improve every branch pattern or a short cold program.
+
+Configuration 1-3 complete ISA/program CSV files and local summaries remain
+byte-identical to the snapshots in 90_doc/config4_before/. Their RTL is retained.
+
+Predictor-specific checks: weak initialization, taken/not-taken learning, strong
+state hysteresis, disabled update hold, update index distinct from current PC,
+BTB collisions/tag replacement, BHT aliases, independent BHT entries and reset.
+Table counter saturation is separately checked by the shared BRU unit test.
+
+Logs/command status: 90_doc/config4_regression/. Per-case CSV: readme_m4_config4.csv.
+These are local and adapted README regressions, not the official TA graded suite.
+FPGA synthesis, resource usage, timing and board execution remain unverified.
+Existing inherited carry/shift-array UNOPTFLAT diagnostics remain.
+Configuration 5 (G-share) is still pending.

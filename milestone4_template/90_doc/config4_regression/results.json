@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-bru",
+      "test-bimodal"
+    ],
+    "exit_code": 0,
+    "seconds": 2.65
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=1"
+    ],
+    "exit_code": 0,
+    "seconds": 0.43
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=2"
+    ],
+    "exit_code": 0,
+    "seconds": 0.41
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.41
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "lint",
+      "CONFIG=4"
+    ],
+    "exit_code": 0,
+    "seconds": 0.46
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-all"
+    ],
+    "exit_code": 0,
+    "seconds": 16.61
+  },
+  {
+    "command": [
+      "make",
+      "-s",
+      "test-readme-all"
+    ],
+    "exit_code": 0,
+    "seconds": 42.28
+  }
+]
